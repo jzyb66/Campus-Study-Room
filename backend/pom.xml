@@ -8,11 +8,12 @@
         <version>2.7.14</version>
         <relativePath/>
     </parent>
-    <groupId>com.cclinux</groupId>
-    <artifactId>meetroom</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>smartwork-server</name>
-    <description>smartwork</description>
+    <groupId>com.hetonglin</groupId>
+    <artifactId>campus-study-room</artifactId>
+    <version>1.0.0</version>
+    <name>studyroom-server</name>
+    <description>校园自习室预约系统后端</description>
+
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -116,7 +117,7 @@
     </dependencyManagement>
 
     <build>
-        <finalName>smartwork</finalName>
+        <finalName>studyroom</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -133,7 +134,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.cclinux.SmartWorkApplication</mainClass>
+                    <mainClass>com.hetonglin.StudyRoomApplication</mainClass>
                     <skip>true</skip>
                 </configuration>
                 <executions>
