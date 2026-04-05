@@ -4,11 +4,11 @@ module.exports = {
 
 	// #### 版本信息 
 	VER: 'build CC.12.01',
-	COMPANY: '联系作者',
+	COMPANY: '何桐林',
 
 	// #### 系统参数 
 	IS_SUB: false, //分包模式 
-	IS_DEMO: true, //是否演示版   
+	IS_DEMO: false, //是否演示版   
 
 
 	//#################       

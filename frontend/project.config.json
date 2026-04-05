@@ -38,7 +38,10 @@
 		"useStaticServer": true,
 		"localPlugins": false,
 		"condition": false,
-		"skylineRenderEnable": false
+		"skylineRenderEnable": false,
+		"compileWorklet": false,
+		"swc": false,
+		"disableSWC": true
 	},
 	"simulatorType": "wechat",
 	"simulatorPluginLibVersion": {},
@@ -55,5 +58,6 @@
 		"ignore": [],
 		"include": []
 	},
-	"appid": "wx7e85b73fc571a9db"
+	"appid": "wx7e85b73fc571a9db",
+	"libVersion": "2.30.2"
 }

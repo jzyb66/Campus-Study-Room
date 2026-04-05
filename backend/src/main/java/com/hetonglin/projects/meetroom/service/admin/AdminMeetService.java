@@ -39,19 +39,27 @@ public class AdminMeetService extends BaseMyAdminService {
 
 
     /**
-     * 添加活动
+     * 添加活动 (新增自习室)
      */
     public long insertMeet(MeetModel meet) {
-        appError("{校园自习}该功能暂不开放，如有需要请加作者微信：hetonglin0730");
-        return 0;
+        // 自动补全基础数据
+        meet.setMeetStatus(1); // 默认开启状态
+        meet.setAddTime(System.currentTimeMillis()); // 设置创建时间
+
+        // 👇 新增这一行：给 MEET_DAYS 字段赋一个默认的空数组/字符串
+        meet.setMeetDays("[]");
+
+        // 调用 MyBatis-Plus 的插入方法
+        meetMapper.insert(meet);
+        return meet.getMeetId();
     }
 
     /**
-     * 修改活动
+     * 修改活动 (编辑自习室)
      */
     public void editMeet(MeetModel meet) {
-
-        appError("{校园自习}该功能暂不开放，如有需要请加作者微信：hetonglin0730");
+        // 调用 MyBatis-Plus 的根据 ID 更新方法
+        meetMapper.updateById(meet);
     }
 
     /**
@@ -175,11 +183,11 @@ public class AdminMeetService extends BaseMyAdminService {
     }
 
     /**
-     * 删除活动
+     * 删除活动 (删除自习室)
      */
     public void delMeet(long id) {
-        appError("{校园自习}该功能暂不开放，如有需要请加作者微信：hetonglin0730");
-
+        // 调用 MyBatis-Plus 的根据 ID 删除方法
+        meetMapper.deleteById(id);
     }
 
     /**
@@ -200,10 +208,14 @@ public class AdminMeetService extends BaseMyAdminService {
     }
 
     /**
-     * 修改预约状态
+     * 修改预约状态 (启用/停用开关)
      */
     public void statusMeet(long id, int status) {
-        appError("{校园自习}该功能暂不开放，如有需要请加作者微信：hetonglin0730");
+        MeetModel meet = new MeetModel();
+        meet.setMeetId(id);
+        meet.setMeetStatus(status);
+        // 只更新状态字段
+        meetMapper.updateById(meet);
     }
 
 
@@ -250,5 +262,6 @@ public class AdminMeetService extends BaseMyAdminService {
     public void scanMeetJoin(long meetId, String code) {
         appError("{校园自习}该功能暂不开放，如有需要请加作者微信：hetonglin0730");
     }
+
 
 }

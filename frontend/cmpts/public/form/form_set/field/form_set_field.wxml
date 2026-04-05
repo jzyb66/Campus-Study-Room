@@ -41,7 +41,7 @@
 				</view>
 
 				<view class="form-group" wx:for="{{formSelectOptions}}" wx:key="key">
-					<input bindinput='bindSelectOptionsBlur' data-idx="{{index}}" placeholder="请输入选项{{index+1}} （30字以内)" maxlength="30" placeholder-class="phc" value="{{item}}"></input><text bindtap="bindDelSelectOptionsTap" data-idx="{{index}}" class="icon-roundclose margin-left-xs text-red select-close"></text>
+					<input bindinput='bindSelectOptionsBlur' data-idx="{{index}}" placeholder="请输入选项 (30字以内)" maxlength="30" placeholder-class="phc" value="{{item}}"></input><text bindtap="bindDelSelectOptionsTap" data-idx="{{index}}" class="icon-roundclose margin-left-xs text-red select-close"></text>
 				</view>
 				<view class="form-group" bindtap="bindAddSelectOptionsTap">
 					<view class="title text-blue" style="font-weight:normal;font-size:30rpx;"> <text class="icon-roundadd margin-right-s  select-close" style="font-size:35rpx;"></text>添加新选项
